@@ -32,31 +32,6 @@ export default function BoardingPassView({ bookings, selectedBookingId, setSelec
 
   return (
     <div className="max-w-md mx-auto space-y-6">
-      {/* Selector Row */}
-      <div className="no-print flex items-center justify-between gap-3 text-xs bg-white/[0.03] border border-white/[0.08] p-2.5 rounded-2xl">
-        <div className="flex items-center space-x-2 w-full">
-          <span className="text-slate-400 text-[11px] shrink-0 font-medium">Passenger:</span>
-          <select
-            value={selectedBookingId}
-            onChange={(e) => setSelectedBookingId(e.target.value)}
-            className="w-full bg-transparent text-white font-medium focus:outline-none cursor-pointer text-xs"
-          >
-            {bookings.map((b) => (
-              <option key={b.id} value={b.id} className="bg-slate-900 text-white">
-                {b.studentName} — Seat {b.seatNumber} ({b.status})
-              </option>
-            ))}
-          </select>
-        </div>
-        <button
-          onClick={() => window.print()}
-          className="shrink-0 p-2 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-xl transition"
-          title="Print Pass"
-        >
-          <Printer className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
       {loading || !passData ? (
         <div className="h-96 rounded-3xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-center">
           <div className="w-6 h-6 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
@@ -68,7 +43,7 @@ export default function BoardingPassView({ bookings, selectedBookingId, setSelec
           <div className="absolute top-0 right-0 w-44 h-44 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Ticket Header */}
-          <div className="flex items-start justify-between border-b border-white/[0.08] pb-5">
+          <div className="flex items-start justify-between border-b border-white/[0.08] pb-5 gap-3">
             <div>
               <span className="text-[10px] font-mono tracking-wider uppercase text-cyan-400 font-semibold">
                 Boarding Authorization
@@ -79,19 +54,30 @@ export default function BoardingPassView({ bookings, selectedBookingId, setSelec
               <p className="text-xs text-slate-400 mt-0.5 font-medium">{passData.trip?.busNumber || 'CoU Bus'}</p>
             </div>
 
-            <div className="text-right">
-              <span className="text-[10px] font-mono text-slate-500 block uppercase">Reference</span>
-              <span className="text-xs font-mono font-bold text-slate-300">{passData.bookingRef}</span>
-              <div className="mt-1.5">
-                {passData.status === 'BOARDED' ? (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                    BOARDED
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                    CONFIRMED
-                  </span>
-                )}
+            <div className="flex items-start gap-2">
+              <button
+                onClick={() => window.print()}
+                className="no-print flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-slate-300 transition hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-300"
+                title="Print Pass"
+                aria-label="Print boarding pass"
+              >
+                <Printer className="w-3.5 h-3.5" />
+              </button>
+
+              <div className="text-right">
+                <span className="text-[10px] font-mono text-slate-500 block uppercase">Reference</span>
+                <span className="text-xs font-mono font-bold text-slate-300">{passData.bookingRef}</span>
+                <div className="mt-1.5">
+                  {passData.status === 'BOARDED' ? (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      BOARDED
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                      CONFIRMED
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           </div>
