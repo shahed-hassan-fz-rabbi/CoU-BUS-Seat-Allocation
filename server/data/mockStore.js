@@ -132,11 +132,19 @@ class MockStore {
       return { success: false, code: "NOT_FOUND", message: "Booking record not found in system." };
     }
 
+    if (!this.getTripById(tripId)) {
+      return {
+        success: false,
+        code: "TRIP_NOT_FOUND",
+        message: "Active trip not found.",
+      };
+    }
+
     if (booking.tripId !== tripId) {
       return {
         success: false,
         code: "TRIP_MISMATCH",
-        message: `Pass is for trip ${booking.tripId}, but active trip is ${tripId}.`,
+        message: "Booking does not belong to the active trip.",
       };
     }
 
@@ -145,6 +153,24 @@ class MockStore {
         success: false,
         code: "ALREADY_BOARDED",
         message: `Already boarded on ${new Date(booking.boardedAt).toLocaleTimeString()} by ${booking.checkedInBy}.`,
+        booking,
+      };
+    }
+
+    if (booking.status === "NO_SHOW") {
+      return {
+        success: false,
+        code: "NO_SHOW",
+        message: "This passenger is marked as NO_SHOW.",
+        booking,
+      };
+    }
+
+    if (booking.status !== "CONFIRMED") {
+      return {
+        success: false,
+        code: "INVALID_STATUS",
+        message: "Booking is not eligible for check-in.",
         booking,
       };
     }
@@ -163,20 +189,63 @@ class MockStore {
   }
 
   manualCheckIn(searchQuery, tripId, checkerName = "Checker Staff") {
-    const q = searchQuery.trim().toLowerCase();
-    const booking = this.bookings.find(
-      (b) =>
-        b.tripId === tripId &&
-        (b.bookingRef.toLowerCase() === q ||
-          b.studentId.toLowerCase() === q ||
-          b.studentName.toLowerCase().includes(q))
-    );
-
-    if (!booking) {
-      return { success: false, message: "No matching rider found on this trip roster." };
+    if (typeof searchQuery !== "string" || !searchQuery.trim()) {
+      return {
+        success: false,
+        code: "INVALID_SEARCH",
+        message: "Please enter a valid student name, roll or booking reference.",
+      };
     }
 
-    return this.verifyAndCheckIn(booking.id, tripId, checkerName, "MANUAL");
+    if (!this.getTripById(tripId)) {
+      return {
+        success: false,
+        code: "TRIP_NOT_FOUND",
+        message: "Active trip not found.",
+      };
+    }
+
+    const q = searchQuery.trim().toLowerCase();
+    const tripBookings = this.bookings.filter((b) => b.tripId === tripId);
+    let matches = tripBookings.filter(
+      (b) =>
+        b.studentId.toLowerCase() === q ||
+        b.bookingRef.toLowerCase() === q ||
+        b.studentName.trim().toLowerCase() === q
+    );
+
+    if (matches.length === 0) {
+      matches = tripBookings.filter((b) =>
+        b.studentName.toLowerCase().includes(q)
+      );
+    }
+
+    if (matches.length === 0) {
+      return {
+        success: false,
+        code: "NOT_FOUND",
+        message: "No matching rider found on this trip roster.",
+      };
+    }
+
+    if (matches.length > 1) {
+      return {
+        success: false,
+        code: "AMBIGUOUS_MATCH",
+        message:
+          "Multiple passengers found. Please search using Student ID or Booking Reference.",
+        matches: matches.map((booking) => ({
+          studentId: booking.studentId,
+          studentName: booking.studentName,
+          department: booking.department,
+          seatNumber: booking.seatNumber,
+          bookingRef: booking.bookingRef,
+          status: booking.status,
+        })),
+      };
+    }
+
+    return this.verifyAndCheckIn(matches[0].id, tripId, checkerName, "MANUAL");
   }
 
   markNoShow(bookingId) {

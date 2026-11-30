@@ -149,8 +149,7 @@ export default function CheckInView({
   };
 
   const handleManualCheckIn = async (val) => {
-    const q = (val || manualQuery).trim();
-    if (!q) return;
+    const q = (val ?? manualQuery).trim();
 
     try {
       const res = await fetch('/api/check-in/manual', {
@@ -283,6 +282,31 @@ export default function CheckInView({
                     )}
                   </div>
                 </div>
+                {scanResult.matches?.length > 0 && (
+                  <div className="mt-3 space-y-2">
+                    {scanResult.matches.map((rider) => (
+                      <div
+                        key={rider.bookingRef}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/20 p-2.5"
+                      >
+                        <div>
+                          <div className="font-semibold">{rider.studentName}</div>
+                          <div className="mt-0.5 text-[10px] opacity-75">
+                            {rider.studentId} • {rider.department} • Seat {rider.seatNumber}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={rider.status !== 'CONFIRMED'}
+                          onClick={() => handleManualCheckIn(rider.studentId)}
+                          className="shrink-0 rounded-lg bg-cyan-600 px-2.5 py-1.5 text-[10px] font-bold text-slate-950 transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {rider.status === 'CONFIRMED' ? 'Check in' : rider.status}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -311,11 +335,11 @@ export default function CheckInView({
 
             {/* Manual ID Check-in Fallback */}
             <div className="pt-2 border-t border-white/[0.06] space-y-2">
-              <span className="text-[11px] font-mono text-slate-500 block uppercase">Manual Roll Check-in:</span>
+              <span className="text-[11px] font-mono text-slate-500 block uppercase">Manual Check-in:</span>
               <div className="flex space-x-1.5">
                 <input
                   type="text"
-                  placeholder="Student Roll (e.g. 12208019)"
+                  placeholder="Student ID, name or booking ref"
                   value={manualQuery}
                   onChange={(e) => setManualQuery(e.target.value)}
                   className="w-full text-xs bg-black/40 border border-white/[0.08] rounded-xl px-3 py-2 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500"

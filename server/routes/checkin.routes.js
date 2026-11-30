@@ -44,16 +44,24 @@ router.post("/verify", (req, res) => {
 router.post("/manual", (req, res) => {
   const { query, tripId, checkerName = "Checker Staff" } = req.body;
 
-  if (!query || !tripId) {
+  if (!tripId) {
     return res.status(400).json({
       success: false,
-      message: "Search query and tripId are required.",
+      code: "INVALID_REQUEST",
+      message: "tripId is required.",
     });
   }
 
   const result = store.manualCheckIn(query, tripId, checkerName);
   if (!result.success) {
-    return res.status(404).json(result);
+    const statusCode =
+      result.code === "INVALID_SEARCH"
+        ? 400
+        : result.code === "TRIP_NOT_FOUND" || result.code === "NOT_FOUND"
+          ? 404
+          : 409;
+
+    return res.status(statusCode).json(result);
   }
 
   res.json(result);
