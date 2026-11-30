@@ -1,0 +1,17 @@
+{
+  "name": "cou-bus-seat-allocation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CoU Bus Seat Allocation System — Group 1 (Base + 5 Modular Member Folders)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "test": "node server/src/scripts/runTests.js",
+    "build": "npm --workspace=client run build",
+    "start:server": "npm --workspace=server start",
+    "start:client": "npm --workspace=client run dev"
+  }
+}

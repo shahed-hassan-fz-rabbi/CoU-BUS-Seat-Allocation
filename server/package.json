@@ -1,0 +1,23 @@
+{
+  "name": "cou-bus-seat-allocation-server",
+  "version": "1.0.0",
+  "description": "CoU Bus Seat Allocation — Group 1 Modular Express + MongoDB API",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/scripts/seed.js",
+    "test": "node --test ../member-1-login-auth/tests/*.test.js ../member-2-registration-otp/tests/*.test.js ../member-3-profile-history/tests/*.test.js ../member-4-admin-roles/tests/*.test.js ../member-5-security-integration/tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.10.1",
+    "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4"
+  }
+}
