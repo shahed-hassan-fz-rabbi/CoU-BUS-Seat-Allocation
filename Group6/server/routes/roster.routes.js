@@ -8,14 +8,8 @@ import {
   requireAssignedTrip,
 } from "../middleware/auth.js";
 
-// Owned by Member 4 (FR-G6-07: Live Boarding Roster & No-Show Management)
-// Mounted at /api/check-in/roster
 const router = Router();
 
-// ─────────────────────────────────────────────────────────────────────────────
-// GET /api/check-in/roster/:tripId
-// চেকারের assigned trip-এর সব যাত্রীর লাইভ রোস্টার + stats রিটার্ন করে
-// ─────────────────────────────────────────────────────────────────────────────
 router.get(
   "/:tripId",
   requireAuth,
@@ -25,7 +19,6 @@ router.get(
     try {
       const { tripId } = req.params;
 
-      // Trip খুঁজে বের করো
       const trip = await Trip.findOne({ tripId }).lean();
       if (!trip) {
         return res.status(404).json({
@@ -36,18 +29,15 @@ router.get(
         });
       }
 
-      // ওই ট্রিপের সব বুকিং এনে সিট নম্বর অনুযায়ী সর্ট করো
       const bookings = await Booking.find({ tripId })
         .sort({ seatNumber: 1 })
         .lean();
 
-      // Stats হিসাব করো
       const total = bookings.length;
       const boarded = bookings.filter((b) => b.status === "BOARDED").length;
       const noShow = bookings.filter((b) => b.status === "NO_SHOW").length;
       const notYetBoarded = total - boarded - noShow;
 
-      // Roster অ্যারে তৈরি করো (প্রতিটি যাত্রীর তথ্যসহ)
       const roster = bookings.map((b) => ({
         bookingId: b.bookingId,
         bookingRef: b.bookingRef,
@@ -93,11 +83,6 @@ router.get(
   }
 );
 
-// ─────────────────────────────────────────────────────────────────────────────
-// PATCH /api/check-in/roster/:bookingId/no-show
-// বুকিং BOARDED না হলে NO_SHOW মার্ক করে এবং CheckInRecord সেভ করে।
-// ইতিমধ্যে BOARDED হলে 409 রিটার্ন করে।
-// ─────────────────────────────────────────────────────────────────────────────
 router.patch(
   "/:bookingId/no-show",
   requireAuth,
@@ -116,7 +101,6 @@ router.patch(
         });
       }
 
-      // যদি ইতিমধ্যে BOARDED হয়ে গেছে → 409
       if (booking.status === "BOARDED") {
         const boardedTime = booking.boardedAt
           ? new Date(booking.boardedAt).toLocaleTimeString("bn-BD")
@@ -130,7 +114,6 @@ router.patch(
         });
       }
 
-      // ইতিমধ্যে NO_SHOW হলে idempotent response
       if (booking.status === "NO_SHOW") {
         return res.json({
           success: true,
@@ -143,11 +126,9 @@ router.patch(
 
       const now = new Date();
 
-      // Booking status আপডেট করো
       booking.status = "NO_SHOW";
       await booking.save();
 
-      // CheckInRecord-এ NO_SHOW রেকর্ড সেভ করো
       await CheckInRecord.findOneAndUpdate(
         { bookingId: booking.bookingId },
         {
@@ -181,10 +162,6 @@ router.patch(
   }
 );
 
-// ─────────────────────────────────────────────────────────────────────────────
-// GET /api/check-in/roster/:tripId/occupancy
-// Group 10 Integration-এর জন্য: { tripId, capacity, boardedCount, totalBooked }
-// ─────────────────────────────────────────────────────────────────────────────
 router.get(
   "/:tripId/occupancy",
   requireAuth,

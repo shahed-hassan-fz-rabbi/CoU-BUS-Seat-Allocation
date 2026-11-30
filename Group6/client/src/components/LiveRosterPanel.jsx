@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { apiRequest } from "../services/api";
 
-// ─── Bengali / English label map ───────────────────────────────────────────
 const LABELS = {
   bn: {
     title: "লাইভ বোর্ডিং রোস্টার",
@@ -76,7 +75,6 @@ const LABELS = {
   },
 };
 
-// ─── Status badge styles ───────────────────────────────────────────────────
 function StatusBadge({ status, lang }) {
   const L = LABELS[lang] || LABELS.bn;
   if (status === "BOARDED")
@@ -101,7 +99,6 @@ function StatusBadge({ status, lang }) {
   );
 }
 
-// ─── Main Component ────────────────────────────────────────────────────────
 export default function LiveRosterPanel({
   selectedTripId,
   refreshTrigger,
@@ -123,15 +120,12 @@ export default function LiveRosterPanel({
   const [search, setSearch] = useState("");
   const [markingId, setMarkingId] = useState(null);
 
-  // ─── Fetch roster from backend ─────────────────────────────────────────
   const fetchRoster = useCallback(async () => {
     if (!selectedTripId) return;
     setLoading(true);
     setError("");
     try {
-      const res = await apiRequest(
-        `/api/check-in/roster/${selectedTripId}`
-      );
+      const res = await apiRequest(`/api/check-in/roster/${selectedTripId}`);
       if (res.ok && res.data?.success) {
         setRoster(res.data.roster || []);
         setStats(
@@ -152,7 +146,6 @@ export default function LiveRosterPanel({
     }
   }, [selectedTripId, L.errorLoad]);
 
-  // ─── Auto-refresh every 15 seconds ────────────────────────────────────
   const intervalRef = useRef(null);
   useEffect(() => {
     fetchRoster();
@@ -160,12 +153,10 @@ export default function LiveRosterPanel({
     return () => clearInterval(intervalRef.current);
   }, [fetchRoster]);
 
-  // ─── Refresh when refreshTrigger changes ──────────────────────────────
   useEffect(() => {
     if (refreshTrigger > 0) fetchRoster();
   }, [refreshTrigger, fetchRoster]);
 
-  // ─── Mark No-Show ──────────────────────────────────────────────────────
   const handleMarkNoShow = async (booking) => {
     const confirmed = window.confirm(
       L.confirmNoShow(booking.studentName, booking.seatNumber)
@@ -191,7 +182,6 @@ export default function LiveRosterPanel({
     }
   };
 
-  // ─── Filter + Search ───────────────────────────────────────────────────
   const filtered = roster.filter((p) => {
     const matchTab =
       activeTab === "ALL" ||
@@ -210,7 +200,6 @@ export default function LiveRosterPanel({
     return matchTab && matchSearch;
   });
 
-  // ─── Tab definitions ───────────────────────────────────────────────────
   const tabs = [
     { key: "ALL", label: L.tabAll, count: stats.total },
     { key: "BOARDED", label: L.tabBoarded, count: stats.boarded },
@@ -218,7 +207,6 @@ export default function LiveRosterPanel({
     { key: "NO_SHOW", label: L.tabNoShow, count: stats.noShow },
   ];
 
-  // ─── Stat cards ────────────────────────────────────────────────────────
   const statCards = [
     {
       label: L.total,
@@ -254,7 +242,6 @@ export default function LiveRosterPanel({
     },
   ];
 
-  // ─── Render ────────────────────────────────────────────────────────────
   if (!selectedTripId) {
     return (
       <div className="rounded-[20px] bg-white border border-dashed border-gray-300 p-6 flex items-center justify-center min-h-[200px]">
@@ -265,7 +252,6 @@ export default function LiveRosterPanel({
 
   return (
     <div className="rounded-[20px] bg-white border border-gray-200 shadow-xs overflow-hidden">
-      {/* ── Header ── */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-full bg-[#0b3d2e]/10 text-[#0b3d2e] flex items-center justify-center">
@@ -288,7 +274,6 @@ export default function LiveRosterPanel({
         </button>
       </div>
 
-      {/* ── 4 Stats Cards ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 border-b border-gray-100">
         {statCards.map((c) => (
           <div
@@ -304,7 +289,6 @@ export default function LiveRosterPanel({
         ))}
       </div>
 
-      {/* ── Filter Tabs ── */}
       <div className="flex gap-1 px-3 pt-3 pb-2 overflow-x-auto">
         {tabs.map((tab) => (
           <button
@@ -330,7 +314,6 @@ export default function LiveRosterPanel({
         ))}
       </div>
 
-      {/* ── Search Box ── */}
       <div className="px-3 pb-3">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
@@ -344,7 +327,6 @@ export default function LiveRosterPanel({
         </div>
       </div>
 
-      {/* ── Error ── */}
       {error && (
         <div className="mx-3 mb-3 flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-600">
           <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -352,7 +334,6 @@ export default function LiveRosterPanel({
         </div>
       )}
 
-      {/* ── Passenger List ── */}
       <div className="overflow-x-auto">
         {filtered.length === 0 ? (
           <div className="flex items-center justify-center py-12 text-sm text-gray-400">
@@ -390,14 +371,11 @@ export default function LiveRosterPanel({
                     p.status === "NO_SHOW" ? "opacity-60" : ""
                   }`}
                 >
-                  {/* Seat */}
                   <td className="px-3 py-2.5">
                     <span className="inline-block min-w-[2rem] text-center bg-gray-100 rounded-lg px-2 py-0.5 text-xs font-bold text-gray-700">
                       {p.seatNumber}
                     </span>
                   </td>
-
-                  {/* Name + dept (mobile) */}
                   <td className="px-3 py-2.5">
                     <div className="font-semibold text-gray-900 text-xs leading-tight">
                       {p.studentName}
@@ -409,18 +387,12 @@ export default function LiveRosterPanel({
                       {p.department}
                     </div>
                   </td>
-
-                  {/* Roll — hidden on mobile */}
                   <td className="hidden sm:table-cell px-3 py-2.5 text-xs text-gray-600">
                     {p.studentId}
                   </td>
-
-                  {/* Status badge */}
                   <td className="px-3 py-2.5">
                     <StatusBadge status={p.status} lang={lang} />
                   </td>
-
-                  {/* Boarding time — hidden on small */}
                   <td className="hidden md:table-cell px-3 py-2.5 text-xs text-gray-500">
                     {p.boardedAt
                       ? new Date(p.boardedAt).toLocaleTimeString(
@@ -429,8 +401,6 @@ export default function LiveRosterPanel({
                         )
                       : "—"}
                   </td>
-
-                  {/* Action: No-Show button */}
                   <td className="px-3 py-2.5">
                     {p.status === "CONFIRMED" ? (
                       <button
@@ -452,7 +422,6 @@ export default function LiveRosterPanel({
         )}
       </div>
 
-      {/* ── Footer: result count ── */}
       {filtered.length > 0 && (
         <div className="px-4 py-2 border-t border-gray-100 text-[11px] text-gray-400 text-right">
           {filtered.length} / {stats.total}
