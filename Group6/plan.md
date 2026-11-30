@@ -151,7 +151,7 @@ Section 1-এর Shared Contract হুবহু অনুসরণ করবে
 
 ---
 
-### Member 2 — `FR-G6-03` (চেকারের লাইভ ক্যামেরা QR স্ক্যানার)
+### Member 2 — `FR-G6-03` (চেকারের লাইভ ক্যামেরা QR স্ক্যানার)--- saiful
 - **দায়িত্ব:** মোবাইল/ডেস্কটপ ব্রাউজারে দ্রুত ও নির্ভরযোগ্য ক্যামেরা QR স্ক্যানার, স্ক্যান-লক/কুলডাউন, অডিও/ভিজ্যুয়াল ফিডব্যাক, এবং পরিষ্কার বাংলা/ইংরেজি রেজাল্ট কার্ড।
 - **Git Branch:** `group6/member2-qr-scanner`
 - **Owned Files:** `Group6/client/src/components/QrScannerPanel.jsx` (এবং প্রয়োজনে `Group6/client/src/utils/scannerAudio.js`)
@@ -181,7 +181,7 @@ Section 1-এর Shared Contract হুবহু অনুসরণ করবে
 
 ---
 
-### Member 3 — `FR-G6-06` (ম্যানুয়াল সার্চ ও চেক-ইন ফলব্যাক)
+### Member 3 — `FR-G6-06` (ম্যানুয়াল সার্চ ও চেক-ইন ফলব্যাক)--- Mizba
 - **দায়িত্ব:** QR স্ক্যান করা না গেলে স্টুডেন্টের নাম, স্টুডেন্ট ID, বা booking reference দিয়ে রিয়েল-টাইম সার্চ করে ম্যানুয়ালি চেক-ইন করা।
 - **Git Branch:** `group6/member3-manual-checkin`
 - **Owned Files:**
@@ -214,7 +214,7 @@ Section 1-এর Shared Contract হুবহু অনুসরণ করবে
 
 ---
 
-### Member 4 — `FR-G6-07` (লাইভ বোর্ডিং রোস্টার ও No-Show ম্যানেজমেন্ট)
+### Member 4 — `FR-G6-07` (লাইভ বোর্ডিং রোস্টার ও No-Show ম্যানেজমেন্ট) --- Noman
 - **দায়িত্ব:** চেকারের assigned trip-এর লাইভ প্যাসেঞ্জার তালিকা — `Boarded`, `Not-Yet-Boarded`, এবং `No-Show` কাউন্ট, ফিল্টার ট্যাব, সার্চ, এবং `No-Show` মার্ক করা।
 - **Git Branch:** `group6/member4-live-roster`
 - **Owned Files:**
@@ -250,7 +250,7 @@ Section 1-এর Shared Contract হুবহু অনুসরণ করবে
 
 ---
 
-### Member 5 — `FR-G6-08` (অফলাইন মোড ও ব্যাচ সিঙ্ক ইঞ্জিন)
+### Member 5 — `FR-G6-08` (অফলাইন মোড ও ব্যাচ সিঙ্ক ইঞ্জিন) --- Parvez
 - **দায়িত্ব:** নেটওয়ার্ক না থাকলেও চেক-ইন কিউ করে রাখা, ইন্টারনেট ফিরলে ডেটা লস ছাড়া সার্ভারে সিঙ্ক করা, এবং প্রতিটা আইটেমের সিঙ্ক রিপোর্ট দেখানো (`FR-G6-08`, `NFR-4-03`)।
 - **Git Branch:** `group6/member5-offline-sync`
 - **Owned Files:**
