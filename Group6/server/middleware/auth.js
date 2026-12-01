@@ -17,7 +17,10 @@ export async function requireAuth(req, res, next) {
 
   try {
     const decoded = jwt.verify(token, env.JWT_SECRET);
-    const user = await User.findById(decoded.sub).select("-passwordHash").lean();
+    let user = await User.findById(decoded.sub).select("-passwordHash").lean();
+    if (!user && decoded.email) {
+      user = await User.findOne({ email: decoded.email }).select("-passwordHash").lean();
+    }
 
     if (!user) {
       return res.status(401).json({

@@ -1,8 +1,9 @@
 const TOKEN_KEY = "cou_g6_auth_token";
 
+// Use sessionStorage so Rider & Checker can stay logged in side-by-side in two tabs
 export function getAuthToken() {
   try {
-    return localStorage.getItem(TOKEN_KEY) || "";
+    return sessionStorage.getItem(TOKEN_KEY) || "";
   } catch {
     return "";
   }
@@ -10,12 +11,13 @@ export function getAuthToken() {
 
 export function setAuthToken(token) {
   try {
-    localStorage.setItem(TOKEN_KEY, token);
+    sessionStorage.setItem(TOKEN_KEY, token);
   } catch {}
 }
 
 export function clearAuthToken() {
   try {
+    sessionStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(TOKEN_KEY);
   } catch {}
 }
