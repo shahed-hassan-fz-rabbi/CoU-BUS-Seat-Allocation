@@ -216,38 +216,52 @@ export default function BoardingPassView({
   };
 
   return (
-    <div className="max-w-[440px] mx-auto space-y-4">
-      {/* Booking Switcher Pills */}
+    <div className="max-w-[480px] mx-auto space-y-4">
+      {/* Member Name Tabs (Switch QR Passes by Member) */}
       {bookings.length > 1 && (
         <div className="no-print">
           <div className="text-xs font-semibold text-gray-500 mb-2 px-1">{t.yourBookings}</div>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div
+            role="tablist"
+            className="flex items-center gap-1.5 overflow-x-auto rounded-2xl bg-gray-200/75 p-1.5"
+          >
             {bookings.map((b) => {
               const isSelected = b.bookingId === selectedBookingId;
+              const nameParts = (b.studentName || b.bookingRef).trim().split(/\s+/);
+              const shortName =
+                /^md\.?$/i.test(nameParts[0]) && nameParts.length > 1
+                  ? nameParts[nameParts.length - 1]
+                  : nameParts[0];
               return (
                 <button
                   key={b.bookingId}
                   type="button"
+                  role="tab"
+                  aria-selected={isSelected}
                   onClick={() => setSelectedBookingId(b.bookingId)}
-                  className={`text-left rounded-2xl px-3.5 py-2.5 transition cursor-pointer ${
+                  className={`flex-1 min-w-[76px] rounded-xl px-2.5 py-2 text-center transition cursor-pointer ${
                     isSelected
-                      ? "bg-white border-2 border-[#0b3d2e] shadow-sm"
-                      : "bg-[#ebedf0] border-2 border-transparent hover:bg-white/80"
+                      ? "bg-[#0b3d2e] text-white shadow-xs"
+                      : "bg-transparent text-gray-700 hover:bg-white/70"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-xs font-bold tabular-nums ${
-                        isSelected ? "text-[#0b3d2e]" : "text-gray-700"
-                      }`}
-                    >
-                      {b.bookingRef}
-                    </span>
-                    <span className="text-xs font-extrabold text-[#0b3d2e] tabular-nums">
-                      {b.seatNumber}
-                    </span>
+                  <div className="flex items-center justify-center gap-1 text-xs font-bold truncate">
+                    {b.status === "BOARDED" && (
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          isSelected ? "bg-emerald-300" : "bg-emerald-600"
+                        }`}
+                      />
+                    )}
+                    <span>{shortName}</span>
                   </div>
-                  <div className="text-[11px] text-gray-500 mt-0.5 truncate">{b.tripId}</div>
+                  <div
+                    className={`text-[10px] font-mono mt-0.5 tabular-nums ${
+                      isSelected ? "text-white/80" : "text-gray-500"
+                    }`}
+                  >
+                    {b.seatNumber}
+                  </div>
                 </button>
               );
             })}
