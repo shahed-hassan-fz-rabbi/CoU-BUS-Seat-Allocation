@@ -7,6 +7,7 @@ import QrScannerPanel from "../components/QrScannerPanel";
 import ManualCheckInPanel from "../components/ManualCheckInPanel";
 import LiveRosterPanel from "../components/LiveRosterPanel";
 import OfflineSyncBar from "../components/OfflineSyncBar";
+import { useOfflineQueue } from "../hooks/useOfflineQueue";
 
 export default function PassAndCheckInPage() {
   const { user, lang, t, logout, toggleLang } = useAuth();
@@ -23,6 +24,7 @@ export default function PassAndCheckInPage() {
   const [selectedBookingId, setSelectedBookingId] = useState("");
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [isResetting, setIsResetting] = useState(false);
+  const offline = useOfflineQueue(selectedTripId);
 
   const loadData = async () => {
     try {
@@ -198,6 +200,7 @@ export default function PassAndCheckInPage() {
               selectedTripId={selectedTripId}
               onSyncComplete={handleRefreshAll}
               lang={lang}
+              offlineState={offline}
             />
 
             {/* Checker Desk 2-Column Workspace */}
@@ -206,6 +209,8 @@ export default function PassAndCheckInPage() {
                 {/* Member 2: Camera QR Scanner */}
                 <QrScannerPanel
                   selectedTripId={selectedTripId}
+                  isOfflineMode={!offline.online}
+                  onOfflineQueueAdd={(token) => offline.addToQueue(token, selectedTripId)}
                   onCheckInSuccess={handleRefreshAll}
                   lang={lang}
                 />

@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle2, RefreshCw, Wifi, WifiOff } from "lucide-react";
 import { useOfflineQueue } from "../hooks/useOfflineQueue";
 
-export default function OfflineSyncBar({ selectedTripId, onSyncComplete, lang = "bn" }) {
+export default function OfflineSyncBar({ selectedTripId, onSyncComplete, lang = "bn", offlineState }) {
+  const internalOffline = useOfflineQueue(selectedTripId);
   const {
     online,
     simulateOffline,
@@ -12,7 +13,7 @@ export default function OfflineSyncBar({ selectedTripId, onSyncComplete, lang = 
     lastReport,
     addToQueue,
     sync,
-  } = useOfflineQueue(selectedTripId);
+  } = offlineState || internalOffline;
   const isBn = lang === "bn";
   const [qrToken, setQrToken] = useState("");
   const [queueMessage, setQueueMessage] = useState("");

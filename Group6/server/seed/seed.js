@@ -12,14 +12,13 @@ export async function seedDatabase() {
   const passwordHash = await bcrypt.hash("123456", 10);
 
   await Promise.all([
-    User.deleteMany({}),
     Trip.deleteMany({}),
     Booking.deleteMany({}),
     BoardingPass.deleteMany({}),
     CheckInRecord.deleteMany({}),
   ]);
 
-  const users = await User.insertMany([
+  const userSeeds = [
     {
       email: "rider@cou.ac.bd",
       passwordHash,
@@ -56,7 +55,18 @@ export async function seedDatabase() {
       role: "ADMIN",
       assignedTripIds: ["TRIP-101", "TRIP-102"],
     },
-  ]);
+  ];
+
+  // Upsert users by email so existing User._id (and active JWT sessions) survive demo resets
+  const users = await Promise.all(
+    userSeeds.map((u) =>
+      User.findOneAndUpdate(
+        { email: u.email },
+        { $set: u },
+        { upsert: true, returnDocument: "after" }
+      )
+    )
+  );
 
   const [rider1, rider2] = users;
 
