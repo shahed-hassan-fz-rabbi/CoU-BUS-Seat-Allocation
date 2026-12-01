@@ -14,9 +14,16 @@ import {
   registerSessionInvalidHandler,
 } from './shared/apiClient.js';
 
-const jsxModules = import.meta.glob('../../member-*/frontend/*.jsx', {
-  eager: true,
-});
+const jsxModules = import.meta.glob(
+  [
+    '../../Login-Authentication/frontend/*.jsx',
+    '../../Registration-OTP-Verification/frontend/*.jsx',
+    '../../User-Profile-Management/frontend/*.jsx',
+    '../../Admin-Role-Management/frontend/*.jsx',
+    '../../Security-Access-Integration/frontend/*.jsx',
+  ],
+  { eager: true }
+);
 
 function pickExport(pathSuffix, exportName = 'default') {
   const entry = Object.entries(jsxModules).find(([key]) =>
@@ -25,46 +32,46 @@ function pickExport(pathSuffix, exportName = 'default') {
   return entry ? entry[1][exportName] : null;
 }
 
-const Login = pickExport('member-1-login-auth/frontend/Login.jsx');
-const Register = pickExport('member-2-registration-otp/frontend/Register.jsx');
-const VerifyOTP = pickExport('member-2-registration-otp/frontend/VerifyOTP.jsx');
+const Login = pickExport('Login-Authentication/frontend/Login.jsx');
+const Register = pickExport('Registration-OTP-Verification/frontend/Register.jsx');
+const VerifyOTP = pickExport('Registration-OTP-Verification/frontend/VerifyOTP.jsx');
 const WelcomeNotice = pickExport(
-  'member-2-registration-otp/frontend/WelcomeNotice.jsx'
+  'Registration-OTP-Verification/frontend/WelcomeNotice.jsx'
 );
-const Profile = pickExport('member-3-profile-history/frontend/Profile.jsx');
-const EditProfile = pickExport('member-3-profile-history/frontend/EditProfile.jsx');
+const Profile = pickExport('User-Profile-Management/frontend/Profile.jsx');
+const EditProfile = pickExport('User-Profile-Management/frontend/EditProfile.jsx');
 const BookingHistory = pickExport(
-  'member-3-profile-history/frontend/BookingHistory.jsx'
+  'User-Profile-Management/frontend/BookingHistory.jsx'
 );
-const AdminUsers = pickExport('member-4-admin-roles/frontend/AdminUsers.jsx');
+const AdminUsers = pickExport('Admin-Role-Management/frontend/AdminUsers.jsx');
 const CheckerTripAssignment = pickExport(
-  'member-4-admin-roles/frontend/CheckerTripAssignment.jsx'
+  'Admin-Role-Management/frontend/CheckerTripAssignment.jsx'
 );
 const CheckerBoardingVerification = pickExport(
-  'member-5-security-integration/frontend/CheckerBoardingVerification.jsx'
+  'Security-Access-Integration/frontend/CheckerBoardingVerification.jsx'
 );
 const ProtectedRoute = pickExport(
-  'member-5-security-integration/frontend/ProtectedRoute.jsx'
+  'Security-Access-Integration/frontend/ProtectedRoute.jsx'
 );
 const RoleBasedRoute = pickExport(
-  'member-5-security-integration/frontend/RoleBasedRoute.jsx'
+  'Security-Access-Integration/frontend/RoleBasedRoute.jsx'
 );
 const Unauthorized = pickExport(
-  'member-5-security-integration/frontend/StatusPages.jsx',
+  'Security-Access-Integration/frontend/StatusPages.jsx',
   'Unauthorized'
 );
 const AccountSuspended = pickExport(
-  'member-5-security-integration/frontend/StatusPages.jsx',
+  'Security-Access-Integration/frontend/StatusPages.jsx',
   'AccountSuspended'
 );
 
 function BaseReadyPage() {
   const loadedFolders = [
-    Login && 'member-1-login-auth',
-    Register && 'member-2-registration-otp',
-    Profile && 'member-3-profile-history',
-    AdminUsers && 'member-4-admin-roles',
-    ProtectedRoute && 'member-5-security-integration',
+    Login && 'Login-Authentication',
+    Register && 'Registration-OTP-Verification',
+    Profile && 'User-Profile-Management',
+    AdminUsers && 'Admin-Role-Management',
+    ProtectedRoute && 'Security-Access-Integration',
   ].filter(Boolean);
 
   return (
@@ -154,11 +161,7 @@ function AppRoutes() {
     );
   }
 
-  const defaultRoute = Login
-    ? session
-      ? '/profile'
-      : '/login'
-    : '/base';
+  const defaultRoute = Login ? (session ? '/profile' : '/login') : '/base';
 
   return (
     <Routes>

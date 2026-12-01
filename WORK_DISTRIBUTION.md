@@ -5,16 +5,15 @@
 
 ---
 
-## Git Branch Architecture (Base + 5 Member Branches)
+## Git Branch Architecture (Base + 5 Feature Folders)
 
-- **`main` (Shared Base):** Contains only the core foundation (`client/`, `server/`, `package.json`, `.gitignore`, `WORK_DISTRIBUTION.md`, `extra-files/`) with dynamic module loading in [`server/src/app.js`](./server/src/app.js) and [`client/src/App.jsx`](./client/src/App.jsx).
-- **Member Branches (branched from `main`):**
-  1. `feat/member-1-login` — adds [`member-1-login-auth/`](./member-1-login-auth/README.md) (`FR-G1-01`)
-  2. `feat/member-2-otp` — adds [`member-2-registration-otp/`](./member-2-registration-otp/README.md) (`FR-G1-02`, `FR-G1-09`)
-  3. `feat/member-3-profile` — adds [`member-3-profile-history/`](./member-3-profile-history/README.md) (`FR-G1-03`, `FR-G1-06`)
-  4. `feat/member-4-admin` — adds [`member-4-admin-roles/`](./member-4-admin-roles/README.md) (`FR-G1-04`, `FR-G1-08`)
-  5. `feat/member-5-security` — adds [`member-5-security-integration/`](./member-5-security-integration/README.md) (`FR-G1-05`, `FR-G1-07`, Integration)
-- **`group1` (Integrated Branch):** Merges all 5 member branches onto `main` with zero conflicts.
+- **`main` (Shared Base):** Contains only the core foundation (`client/`, `server/`, `package.json`, `package-lock.json`, `.gitignore`, `WORK_DISTRIBUTION.md`, `extra-files/`) with dynamic module loading in [`server/src/app.js`](./server/src/app.js) and [`client/src/App.jsx`](./client/src/App.jsx).
+- **Member Feature Folders (one folder per member, merged into `main`):**
+  1. **Member 1 (`FR-G1-01`):** [`Login-Authentication/`](./Login-Authentication/README.md)
+  2. **Member 2 (`FR-G1-02`, `FR-G1-09`):** [`Registration-OTP-Verification/`](./Registration-OTP-Verification/README.md)
+  3. **Member 3 (`FR-G1-03`, `FR-G1-06`):** [`User-Profile-Management/`](./User-Profile-Management/README.md)
+  4. **Member 4 (`FR-G1-04`, `FR-G1-08`):** [`Admin-Role-Management/`](./Admin-Role-Management/README.md)
+  5. **Member 5 (`FR-G1-05`, `FR-G1-07`, Integration):** [`Security-Access-Integration/`](./Security-Access-Integration/README.md)
 
 ---
 

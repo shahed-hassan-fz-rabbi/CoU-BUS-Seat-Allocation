@@ -3,10 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const rootDir = path.resolve(process.cwd());
+const ignoredDirs = new Set(['node_modules', '.git', 'client', 'server', 'extra-files']);
 const testFiles = [];
 
 for (const entry of fs.readdirSync(rootDir, { withFileTypes: true })) {
-  if (!entry.isDirectory() || !entry.name.startsWith('member-')) continue;
+  if (!entry.isDirectory() || ignoredDirs.has(entry.name)) continue;
   const testsDir = path.join(rootDir, entry.name, 'tests');
   if (!fs.existsSync(testsDir)) continue;
   for (const file of fs.readdirSync(testsDir)) {
@@ -17,7 +18,7 @@ for (const entry of fs.readdirSync(rootDir, { withFileTypes: true })) {
 }
 
 if (testFiles.length === 0) {
-  console.log('No member test suites present on this branch (base only).');
+  console.log('No feature test suites present on this branch (base only).');
   process.exit(0);
 }
 

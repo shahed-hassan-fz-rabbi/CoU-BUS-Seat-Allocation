@@ -15,36 +15,36 @@ async function tryImport(modulePath) {
 }
 
 const m1Auth = await Promise.all([
-  tryImport('../../member-1-login-auth/backend/auth.controller.js'),
-  tryImport('../../member-1-login-auth/backend/auth.routes.js'),
-  tryImport('../../member-1-login-auth/backend/auth.service.js'),
+  tryImport('../../Login-Authentication/backend/auth.controller.js'),
+  tryImport('../../Login-Authentication/backend/auth.routes.js'),
+  tryImport('../../Login-Authentication/backend/auth.service.js'),
 ]);
 
 const m2Otp = await Promise.all([
-  tryImport('../../member-2-registration-otp/backend/otp.controller.js'),
-  tryImport('../../member-2-registration-otp/backend/otp.routes.js'),
-  tryImport('../../member-2-registration-otp/backend/otp.service.js'),
-  tryImport('../../member-2-registration-otp/backend/trackerOtp.adapter.js'),
+  tryImport('../../Registration-OTP-Verification/backend/otp.controller.js'),
+  tryImport('../../Registration-OTP-Verification/backend/otp.routes.js'),
+  tryImport('../../Registration-OTP-Verification/backend/otp.service.js'),
+  tryImport('../../Registration-OTP-Verification/backend/trackerOtp.adapter.js'),
 ]);
 
 const m3User = await Promise.all([
-  tryImport('../../member-3-profile-history/backend/user.controller.js'),
-  tryImport('../../member-3-profile-history/backend/user.routes.js'),
-  tryImport('../../member-3-profile-history/backend/user.service.js'),
+  tryImport('../../User-Profile-Management/backend/user.controller.js'),
+  tryImport('../../User-Profile-Management/backend/user.routes.js'),
+  tryImport('../../User-Profile-Management/backend/user.service.js'),
 ]);
 
 const m4Admin = await Promise.all([
-  tryImport('../../member-4-admin-roles/backend/admin.controller.js'),
-  tryImport('../../member-4-admin-roles/backend/admin.routes.js'),
-  tryImport('../../member-4-admin-roles/backend/admin.service.js'),
+  tryImport('../../Admin-Role-Management/backend/admin.controller.js'),
+  tryImport('../../Admin-Role-Management/backend/admin.routes.js'),
+  tryImport('../../Admin-Role-Management/backend/admin.service.js'),
 ]);
 
 const m5Security = await Promise.all([
-  tryImport('../../member-5-security-integration/backend/authenticate.js'),
-  tryImport('../../member-5-security-integration/backend/authorizeRole.js'),
-  tryImport('../../member-5-security-integration/backend/security.controller.js'),
-  tryImport('../../member-5-security-integration/backend/security.routes.js'),
-  tryImport('../../member-5-security-integration/backend/session.service.js'),
+  tryImport('../../Security-Access-Integration/backend/authenticate.js'),
+  tryImport('../../Security-Access-Integration/backend/authorizeRole.js'),
+  tryImport('../../Security-Access-Integration/backend/security.controller.js'),
+  tryImport('../../Security-Access-Integration/backend/security.routes.js'),
+  tryImport('../../Security-Access-Integration/backend/session.service.js'),
 ]);
 
 function createFallbackAuthenticate(store) {
@@ -88,11 +88,11 @@ export function createApp({
   app.use(express.json());
 
   const activeModules = [];
-  if (m1Auth.every(Boolean)) activeModules.push('member-1-login-auth');
-  if (m2Otp.every(Boolean)) activeModules.push('member-2-registration-otp');
-  if (m3User.every(Boolean)) activeModules.push('member-3-profile-history');
-  if (m4Admin.every(Boolean)) activeModules.push('member-4-admin-roles');
-  if (m5Security.every(Boolean)) activeModules.push('member-5-security-integration');
+  if (m1Auth.every(Boolean)) activeModules.push('Login-Authentication');
+  if (m2Otp.every(Boolean)) activeModules.push('Registration-OTP-Verification');
+  if (m3User.every(Boolean)) activeModules.push('User-Profile-Management');
+  if (m4Admin.every(Boolean)) activeModules.push('Admin-Role-Management');
+  if (m5Security.every(Boolean)) activeModules.push('Security-Access-Integration');
 
   app.get('/api/health', (_req, res) => {
     const mongoReady = mongoose.connection.readyState === 1;
