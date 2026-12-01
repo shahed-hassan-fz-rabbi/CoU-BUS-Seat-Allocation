@@ -23,7 +23,7 @@ const copy = {
   en: {
     title: "Manual Check-in",
     description: "Find a passenger by name, Student ID, or booking reference.",
-    placeholder: "search by name, Student ID, or booking reference",
+    placeholder: "Enter name, Student ID, or booking reference",
     searching: "Searching passengers...",
     noResults: "No passengers found.",
     enterSearch: "Enter a search term above to find a passenger.",
