@@ -1,1 +1,135 @@
 Hey! This is Noman World
+git clone https://github.com/shahed-hassan-fz-rabbi/CoU-BUS-Seat-Allocation.git
+cd CoU-BUS-Seat-Allocation
+git pull origin main
+git add .
+git commit -m "Update bus seat allocation logic"
+git push origin main
+git log -n 3 --oneline
+ব্রাঞ্চটিকে main-এর সাথে মার্জ করুন:
+
+Bash
+git merge branch-name
+(এখানে branch-name-এর জায়গায় আপনার ব্রাঞ্চটির আসল নাম লিখুন)
+
+যাচাই করুন: কোনো কনফ্লিক্ট না থাকলে ফাইল আপডেটের তালিকা দেখাবে।
+১. প্রজেক্ট শুরু ও সেটআপ করা (Setup & Clone)
+নতুন লোকাল প্রজেক্টকে Git রিপোজিটরি বানানো:
+
+Bash
+git init
+কাজ: আপনার পিসির একটি সাধারণ ফোল্ডারে Git চালু করে।
+
+GitHub-এর প্রজেক্ট নিজের পিসিতে ডাউনলোড করা:
+
+Bash
+git clone https://github.com/shahed-hassan-fz-rabbi/CoU-BUS-Seat-Allocation.git
+কাজ: রিমোট রিপোজিটরির সম্পূর্ণ কপি লোকাল পিসিতে নিয়ে আসে।
+
+লোকাল ফোল্ডারের সাথে GitHub লিংক যুক্ত করা (নতুন প্রজেক্টের ক্ষেত্রে):
+
+Bash
+git remote add origin https://github.com/username/repo-name.git
+কাজ: লোকাল ফোল্ডারকে বলে দেয় কোন GitHub লিংকে কোড পাঠাতে হবে।
+
+২. প্রতিদিনের কোড আপডেট ও সেভ করা (Daily Workflow)
+কোন ফাইলে কী পরিবর্তন হয়েছে তা চেক করা:
+
+Bash
+git status
+কাজ: কোন ফাইল নতুন, কোনটি এডিট হয়েছে এবং কোনটি স্টেজ করা আছে তা দেখায়।
+
+পরিবর্তিত ফাইলগুলো কমিটের জন্য প্রস্তুত করা (Stage):
+
+Bash
+git add .
+কাজ: সব পরিবর্তিত ফাইল একসাথে স্টেজিং এরিয়ায় যুক্ত করে। (নির্দিষ্ট ফাইলের জন্য: git add filename.ext)
+
+পরিবর্তনগুলো স্থায়ীভাবে সেভ করা (Commit):
+
+Bash
+git commit -m "Add seat booking validation"
+কাজ: একটি বর্ণনামূলক মেসেজসহ কোডের বর্তমান অবস্থার একটি স্ন্যাপশট সেভ করে।
+
+লোকাল কোড GitHub-এ পাঠানো (Push):
+
+Bash
+git push origin main
+কাজ: লোকাল কমিটগুলো GitHub-এর main ব্রাঞ্চে আপলোড করে।
+
+GitHub থেকে অন্যদের নতুন কোড আনা (Pull):
+
+Bash
+git pull origin main
+কাজ: রিমোট রিপোজিটরির নতুন পরিবর্তন ডাউনলোড করে লোকাল কোডের সাথে মার্জ করে।
+
+৩. ব্রাঞ্চিং ও টিমওয়ার্ক (Branching & Merging)
+টিমে কাজ করার সময় মূল main কোড নিরাপদ রাখতে আলাদা ব্রাঞ্চ ব্যবহার করা হয়:
+
+সব ব্রাঞ্চের তালিকা দেখা:
+
+Bash
+git branch
+নতুন ব্রাঞ্চ তৈরি করে সরাসরি সেই ব্রাঞ্চে যাওয়া:
+
+Bash
+git checkout -b feature-login
+কাজ: feature-login নামে নতুন ব্রাঞ্চ বানায় এবং সেখানে সুইচ করে।
+
+এক ব্রাঞ্চ থেকে অন্য ব্রাঞ্চে যাওয়া:
+
+Bash
+git checkout main
+অন্য ব্রাঞ্চের কাজ main ব্রাঞ্চে একত্র করা (Merge):
+
+Bash
+git checkout main
+git merge feature-login
+কাজ: feature-login ব্রাঞ্চের কোড main ব্রাঞ্চের সাথে যুক্ত করে।
+
+কাজ শেষে অপ্রয়োজনীয় ব্রাঞ্চ ডিলিট করা:
+
+Bash
+git branch -d feature-login
+৪. ভুল সংশোধন ও পেছনে ফিরে যাওয়া (Undo & History)
+কমিটের ইতিহাস দেখা:
+
+Bash
+git log --oneline
+কাজ: আগের সব কমিটের আইডি ও মেসেজ সংক্ষেপে দেখায়।
+
+কমিট করার আগে কোনো ফাইলের পরিবর্তন বাতিল করা:
+
+Bash
+git checkout -- filename.ext
+কাজ: ফাইলটিকে সর্বশেষ কমিট করা অবস্থায় ফিরিয়ে নেয়।
+
+git add করার পর ফাইল আনস্টেজ (Unstage) করা:
+
+Bash
+git reset filename.ext
+আগের কোনো কমিট বাতিল করে নিরাপদে পেছনে যাওয়া:
+
+Bash
+git revert <commit-id>
+কাজ: ইতিহাস মুছে না ফেলে ওই কমিটের পরিবর্তন উল্টে দিয়ে নতুন কমিট তৈরি করে।
+
+৫. সাময়িকভাবে কাজ লুকিয়ে রাখা (Stash)
+আপনি অর্ধেক কাজ করেছেন (এখনই কমিট করতে চাচ্ছেন না), কিন্তু জরুরি ভিত্তিতে অন্য ব্রাঞ্চে যেতে বা git pull করতে হবে:
+
+অসমাপ্ত কাজ সাময়িকভাবে সেভ করে রাখা:
+
+Bash
+git stash
+লুকিয়ে রাখা কাজ আবার ফিরিয়ে আনা:
+
+Bash
+git stash pop
+
+
+Run
+cd Group6\server
+npm start
+
+cd Group6\client
+npm run dev
