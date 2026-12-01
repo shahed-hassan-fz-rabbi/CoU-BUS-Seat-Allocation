@@ -15,6 +15,7 @@ export function createExternalModulesAdapter(store) {
       }
       return store.getBookingsForUser(userId);
     },
+    //Zarin 
 
     async fetchUserTrustStatus(userId, authHeader) {
       const url = process.env.TRUST_SERVICE_URL;
