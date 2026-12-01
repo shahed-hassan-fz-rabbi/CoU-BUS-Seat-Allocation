@@ -80,7 +80,7 @@ export function createAdminController(adminService) {
         });
         return sendSuccess(res, {
           status: 201,
-          message: `Assigned Checker to ${assignments.length} trip(s).`,
+          message: `Assigned Checker to... ${assignments.length} trip(s).`,
           data: { assignments },
         });
       } catch (err) {
