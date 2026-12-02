@@ -6,6 +6,7 @@ const copy = {
   bn: {
     title: "ম্যানুয়াল চেক-ইন",
     description: "নাম, স্টুডেন্ট আইডি বা বুকিং রেফারেন্স দিয়ে যাত্রী খুঁজুন।",
+    searchLabel: "নাম, স্টুডেন্ট আইডি বা বুকিং রেফারেন্স দিয়ে খুঁজুন",
     placeholder: "নাম, স্টুডেন্ট আইডি বা বুকিং রেফারেন্স লিখুন",
     searching: "যাত্রী খোঁজা হচ্ছে...",
     noResults: "কোনো যাত্রী পাওয়া যায়নি।",
@@ -23,6 +24,7 @@ const copy = {
   en: {
     title: "Manual Check-in",
     description: "Find a passenger by name, Student ID, or booking reference.",
+    searchLabel: "Search by name, Student ID, or booking reference",
     placeholder: "Enter name, Student ID, or booking reference",
     searching: "Searching passengers...",
     noResults: "No passengers found.",
@@ -64,11 +66,14 @@ export default function ManualCheckInPanel({
     if (!selectedTripId || !search) {
       setMatches([]);
       setIsSearching(false);
+      setNotice(null);
       return () => {
         active = false;
       };
     }
 
+    setMatches([]);
+    setNotice(null);
     setIsSearching(true);
     const timeoutId = setTimeout(async () => {
       const params = new URLSearchParams({ tripId: selectedTripId, q: search });
@@ -161,9 +166,11 @@ export default function ManualCheckInPanel({
         <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           type="search"
+          aria-label={text.searchLabel}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
+            setMatches([]);
             setNotice(null);
           }}
           placeholder={text.placeholder}
@@ -195,7 +202,9 @@ export default function ManualCheckInPanel({
           <LoaderCircle className="h-4 w-4 animate-spin" />
           {text.searching}
         </div>
-      ) : query.trim() && matches.length === 0 ? (
+      ) : query.trim() &&
+        matches.length === 0 &&
+        (!notice || notice.success) ? (
         <p className="py-2 text-xs text-gray-500">{text.noResults}</p>
       ) : !query.trim() ? (
         <p className="py-2 text-xs text-gray-400">{text.enterSearch}</p>
