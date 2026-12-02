@@ -117,7 +117,7 @@ describe("manual check-in routes", { concurrency: false }, () => {
           _id: "checker-1",
           name: "Checker Staff",
           role: "CHECKER",
-          assignedTripIds: ["TRIP-101", "TRIP-999"],
+          assignedTripIds: ["TRIP-101"],
         }),
       }),
     });
