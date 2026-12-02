@@ -31,7 +31,7 @@ const copy = {
     statusConfirmed: "Confirmed",
     statusBoarded: "Boarded",
     statusNoShow: "No-show",
-    checkIn: "Check in",
+    checkIn: "Check",
     checkingIn: "Checking in...",
     searchFailed: "Search failed. Please try again.",
     checkInFailed: "Check-in failed. Please try again.",
