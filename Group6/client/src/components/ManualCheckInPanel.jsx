@@ -28,7 +28,7 @@ const copy = {
     noResults: "No passengers found.",
     enterSearch: "Enter a search term above to find a passenger.",
     seat: "Seat",
-    statusConfirmed: "Confirmed",
+    statusConfirmed: "Confirm",
     statusBoarded: "Boarded",
     statusNoShow: "No-show",
     checkIn: "Check in",
