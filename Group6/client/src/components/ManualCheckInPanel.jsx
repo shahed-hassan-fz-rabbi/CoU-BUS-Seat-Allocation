@@ -22,16 +22,16 @@ const copy = {
   },
   en: {
     title: "Manual Check-in",
-    description: "Find a passenger by name, Student ID, or booking reference.",
+    description: "Find a passenger by name, Student by ID, or booking reference.",
     placeholder: "Enter name, Student ID, or booking reference",
     searching: "Searching passengers...",
     noResults: "No passengers found.",
     enterSearch: "Enter a search term above to find a passenger.",
     seat: "Seat",
-    statusConfirmed: "Confirmed",
+    statusConfirmed: "Confirm",
     statusBoarded: "Boarded",
     statusNoShow: "No-show",
-    checkIn: "Check in",
+    checkIn: "Check",
     checkingIn: "Checking in...",
     searchFailed: "Search failed. Please try again.",
     checkInFailed: "Check-in failed. Please try again.",
@@ -160,8 +160,9 @@ export default function ManualCheckInPanel({
       <label className="relative block">
         <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
-          type="search"
-          value={query}
+  type="search"
+  aria-label={text.placeholder}
+  value={query}
           onChange={(event) => {
             setQuery(event.target.value);
             setNotice(null);
