@@ -21,7 +21,7 @@ const copy = {
     networkError: "সার্ভারের সঙ্গে সংযোগ করা যায়নি।",
   },
   en: {
-    title: "Manual Check-in",
+    title: "Manual Chec-",
     description: "Find a passenger by name, Student by ID, or booking reference.",
     placeholder: "Enter name, Student ID, or booking reference",
     searching: "Searching passengers...",
